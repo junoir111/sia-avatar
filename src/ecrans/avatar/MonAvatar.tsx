@@ -120,7 +120,8 @@ export function MonAvatar() {
             calcule un accord et te le propose ici. Tu n’as plus qu’à dire Oui ou Non.
           </p>
           <p className="avatar__phrase avatar__phrase--douce">
-            Il ne lit jamais tes bulles. Il ne donne ni ton nom ni ton numéro.
+            Il ne lit jamais tes bulles. Il ne donne ni ton nom ni ton numéro. Ses propositions
+            passent par le serveur de SIA, sans chiffrement.
           </p>
           <BoutonPrincipal
             chargement={activation}

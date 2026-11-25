@@ -74,6 +74,12 @@ function estSalonAvatar(salon: Room, moi: string | null): boolean {
   if (salon.getMyMembership() !== 'join') return false;
   if (!salon.currentState.getStateEvents(TYPE_MARQUE, '')) return false;
   if (salon.hasEncryptionStateEvent()) return false;
+  // Le salon doit être le MIEN : créé et marqué par moi, sur invitation, historique réservé aux membres.
+  const marque = salon.currentState.getStateEvents(TYPE_MARQUE, '');
+  if (moi === null || salon.getCreator() !== moi || marque?.getSender() !== moi) return false;
+  if (salon.getJoinRule() !== 'invite' || salon.getHistoryVisibility() === 'world_readable') {
+    return false;
+  }
   const membres = salon.getJoinedMembers().map((m) => m.userId);
   const invites = salon.getMembersWithMembership('invite').map((m) => m.userId);
   const tous = new Set([...membres, ...invites]);
