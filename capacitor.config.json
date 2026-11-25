@@ -1,6 +1,6 @@
 {
-  "appId": "io.github.junoir111.sia",
-  "appName": "SIA",
+  "appId": "io.github.junoir111.sia.avatar",
+  "appName": "SIA Avatar",
   "webDir": "dist",
   "android": {
     "allowMixedContent": false,

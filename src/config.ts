@@ -14,7 +14,7 @@ export const DUREE_MAX_ANNONCE_MS = 24 * HEURE_MS;
 export const ALIAS_MUR = '#sia-mur:sia.tail94dc60.ts.net';
 
 /** Identifiant de l'appli côté notifications (celui d'Android). */
-export const APP_ID_PUSH = 'io.github.junoir111.sia';
+export const APP_ID_PUSH = 'io.github.junoir111.sia.avatar';
 
 /**
  * Passerelle de notifications de SIA (sur le serveur de la maison) : reçoit le signal de Tuwunel et le transmet à Firebase,

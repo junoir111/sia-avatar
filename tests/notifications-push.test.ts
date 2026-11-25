@@ -69,7 +69,7 @@ describe('notifications push (Firebase)', () => {
     expect(setPusher).toHaveBeenCalledWith(
       expect.objectContaining({
         kind: 'http',
-        app_id: 'io.github.junoir111.sia',
+        app_id: 'io.github.junoir111.sia.avatar',
         pushkey: JETON,
         data: { url: ADRESSE_PASSERELLE, format: 'event_id_only' },
       }),
@@ -86,7 +86,7 @@ describe('notifications push (Firebase)', () => {
     expect(setPusher).toHaveBeenCalledTimes(2);
     expect(setPusher).toHaveBeenLastCalledWith({
       kind: null,
-      app_id: 'io.github.junoir111.sia',
+      app_id: 'io.github.junoir111.sia.avatar',
       pushkey: 'ancien-jeton',
     });
     expect(localStorage.getItem('sia.pushkey')).toBe(JETON);
@@ -108,7 +108,7 @@ describe('notifications push (Firebase)', () => {
     await arreterNotifications(c);
     expect(setPusher).toHaveBeenCalledWith({
       kind: null,
-      app_id: 'io.github.junoir111.sia',
+      app_id: 'io.github.junoir111.sia.avatar',
       pushkey: JETON,
     });
     expect(natif.desactiver).toHaveBeenCalled();
