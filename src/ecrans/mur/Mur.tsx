@@ -21,6 +21,7 @@ import { TuileMetier } from '../../ui/TuileMetier';
 import { IconeCloche, IconeLoupe } from '../../ui/icones';
 import { useGlisse } from '../../ui/useGlisse';
 import { useAlertes } from '../alertes/useAlertes';
+import { AvatarMur } from '../avatar/AvatarMur';
 import { compterNouveautes, useBulles } from '../bulles/useBulles';
 import { AlertesMur, DemandesRapides } from './AlertesMur';
 import { EnCeMoment } from './EnCeMoment';
@@ -275,6 +276,7 @@ export function Mur() {
           })}
         </div>
       )}
+      {vue.pret && <AvatarMur client={client} />}
       {moi?.role === 'client' && vue.pret && (
         <AlertesMur alertes={alertes} statuts={vue.statuts} maintenant={vue.maintenant} />
       )}

@@ -7,6 +7,7 @@ import { RetourSysteme } from './coquille/RetourSysteme';
 import { VerrouAppli } from './coquille/VerrouAppli';
 import { Accueil } from './ecrans/accueil/Accueil';
 import { Alertes } from './ecrans/alertes/Alertes';
+import { MonAvatar } from './ecrans/avatar/MonAvatar';
 import { Bandeau } from './ecrans/bandeau/Bandeau';
 import { Bientot } from './ecrans/bientot/Bientot';
 import { Bulle } from './ecrans/bulle/Bulle';
@@ -59,6 +60,14 @@ export function RoutesSia() {
         element={
           <Garde>
             <Bulles />
+          </Garde>
+        }
+      />
+      <Route
+        path={CHEMINS.avatar}
+        element={
+          <Garde>
+            <MonAvatar />
           </Garde>
         }
       />

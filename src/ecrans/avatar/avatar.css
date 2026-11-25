@@ -1,0 +1,84 @@
+/* « Mon avatar » : cartes de propositions, Oui / Non. */
+.avatar__titre {
+  margin: 0;
+  font-size: var(--sia-titre);
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.avatar__phrase {
+  margin: 16px 0 0;
+  font-size: var(--sia-corps);
+  line-height: 24px;
+}
+
+.avatar__phrase--douce,
+.avatar__quand,
+.avatar__vide {
+  color: var(--sia-texte-doux);
+  font-size: var(--sia-aide);
+}
+
+.avatar__accueil {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.avatar__vide {
+  margin: 32px 0 0;
+  line-height: 24px;
+  text-align: center;
+}
+
+.avatar__liste {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.avatar__carte {
+  padding: 16px;
+  background: var(--sia-carte);
+  border: 1px solid var(--sia-ligne);
+  border-radius: var(--sia-rayon-carte);
+}
+
+.avatar__texte {
+  margin: 0;
+  font-size: var(--sia-corps);
+  line-height: 24px;
+}
+
+.avatar__quand {
+  margin: 6px 0 12px;
+}
+
+.avatar__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.avatar__oui,
+.avatar__non {
+  min-height: var(--sia-toucher);
+  padding: 0 20px;
+  font-size: var(--sia-libelle);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--sia-rayon-rond);
+  cursor: pointer;
+}
+
+.avatar__oui {
+  color: var(--sia-sur-accent);
+  background: var(--sia-accent);
+}
+
+.avatar__non {
+  color: var(--sia-texte-doux);
+  background: none;
+}

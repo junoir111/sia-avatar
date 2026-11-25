@@ -72,6 +72,13 @@ export function MonCompte({ pseudo, moi, nouveautes, onFermer }: Proprietes) {
               </Link>
             </li>
           )}
+          <li>
+            <Link className="compte__lien" to={CHEMINS.avatar}>
+              <IconePersonnes className="compte__icone" />
+              <span>Mon avatar</span>
+              <IconeChevron />
+            </Link>
+          </li>
           {moi?.role === 'client' && (
             <li>
               <Link className="compte__lien" to={CHEMINS.alertes}>

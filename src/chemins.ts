@@ -17,6 +17,8 @@ export const CHEMINS = {
   clients: '/clients',
   /** « Préviens-moi » : les alertes du client. */
   alertes: '/alertes',
+  /** « Mon avatar » : activer l'avatar, voir ses propositions. */
+  avatar: '/avatar',
   /** Motif de route ; pour un lien, utiliser cheminBulle(roomId). */
   bulle: '/bulle/:roomId',
 } as const;
