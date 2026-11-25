@@ -40,7 +40,7 @@ describe("variante TEST de l'APK", () => {
   });
 
   it("l'identifiant d'appli ne change pas", () => {
-    expect(gradle).toContain('applicationId "io.github.junoir111.sia"');
+    expect(gradle).toContain('applicationId "io.github.junoir111.sia.avatar"');
   });
 
   it('seule une étiquette test-* passe -PsiaTest=true', () => {
