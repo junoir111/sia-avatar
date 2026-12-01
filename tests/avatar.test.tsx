@@ -8,6 +8,8 @@ import { MonAvatar } from '../src/ecrans/avatar/MonAvatar';
 import {
   ID_AVATAR,
   activerAvatar,
+  ecrireFiche,
+  lireFiche,
   lireProposition,
   lirePropositions,
   salonAvatar,
@@ -20,7 +22,18 @@ vi.mock('../src/matrix/avatar', async (original) => ({
   lirePropositions: vi.fn(() => []),
   salonAvatar: vi.fn(() => null),
   ecouterAvatar: vi.fn(() => () => undefined),
+  lireFiche: vi.fn(() => null),
+  ecrireFiche: vi.fn(),
 }));
+
+const FICHE = {
+  version: 1,
+  role: 'prestataire',
+  pseudo: 'baobab',
+  zone: 'Akanda',
+  limite: null,
+  enPause: false,
+} as const;
 
 const PROPOSITION = {
   version: 1,
@@ -98,6 +111,7 @@ describe('écran « Mon avatar »', () => {
     localStorage.clear();
     vi.mocked(useMatrix).mockReturnValue({ client: { simule: true } as never, etat: 'pret' });
     vi.mocked(salonAvatar).mockReturnValue(null);
+    vi.mocked(lireFiche).mockReturnValue(null);
     vi.mocked(lirePropositions).mockReturnValue([]);
     vi.mocked(activerAvatar).mockReset().mockResolvedValue('!avatar:sia');
   });
@@ -131,6 +145,56 @@ describe('écran « Mon avatar »', () => {
     afficher();
     fireEvent.click(screen.getByRole('button', { name: 'Oui, je le contacte' }));
     expect(screen.getByText('fiche prestataire')).toBeInTheDocument();
+  });
+
+  it('montre ce que l’avatar sait, et retient un prix le plus bas', async () => {
+    vi.mocked(salonAvatar).mockReturnValue({} as never);
+    vi.mocked(lireFiche).mockReturnValue(FICHE);
+    vi.mocked(ecrireFiche).mockReset().mockResolvedValue(undefined);
+    afficher();
+    expect(screen.getByText('Prestataire · baobab · Akanda')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Ton prix le plus bas (F)'), {
+      target: { value: '8 000 F' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }));
+    await waitFor(() =>
+      expect(ecrireFiche).toHaveBeenCalledWith(expect.anything(), { ...FICHE, limite: 8000 }),
+    );
+    expect(await screen.findByText('Ton avatar a retenu ta limite.')).toBeInTheDocument();
+  });
+
+  it('un montant de 0 est refusé, sans rien envoyer', () => {
+    vi.mocked(salonAvatar).mockReturnValue({} as never);
+    vi.mocked(lireFiche).mockReturnValue({ ...FICHE, role: 'client' });
+    vi.mocked(ecrireFiche).mockReset();
+    afficher();
+    fireEvent.change(screen.getByLabelText('Ton budget le plus haut (F)'), {
+      target: { value: '0' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }));
+    expect(screen.getByText(/Un montant en francs/)).toBeInTheDocument();
+    expect(ecrireFiche).not.toHaveBeenCalled();
+  });
+
+  it('mettre l’avatar en pause, et l’échec réseau se voit', async () => {
+    vi.mocked(salonAvatar).mockReturnValue({} as never);
+    vi.mocked(lireFiche).mockReturnValue(FICHE);
+    vi.mocked(ecrireFiche).mockReset().mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    afficher();
+    const caseTravail = screen.getByRole('checkbox', { name: 'Mon avatar travaille pour moi' });
+    fireEvent.click(caseTravail);
+    await waitFor(() =>
+      expect(ecrireFiche).toHaveBeenCalledWith(expect.anything(), { ...FICHE, enPause: true }),
+    );
+    expect(await screen.findByText(/Pas de réseau/)).toBeInTheDocument();
+    expect(caseTravail).toBeChecked();
+  });
+
+  it('avatar en pause : il le dit au lieu des propositions', () => {
+    vi.mocked(salonAvatar).mockReturnValue({} as never);
+    vi.mocked(lireFiche).mockReturnValue({ ...FICHE, enPause: true });
+    afficher();
+    expect(screen.getByText(/Ton avatar est en pause/)).toBeInTheDocument();
   });
 
   it('la flèche retour ramène au Mur', () => {

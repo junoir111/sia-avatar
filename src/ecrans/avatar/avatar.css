@@ -82,3 +82,106 @@
   color: var(--sia-texte-doux);
   background: none;
 }
+
+/* Fiche de l'avatar : profil, limite de prix, pause. */
+.avatar__fiche {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 16px;
+  background: var(--sia-carte);
+  border: 1px solid var(--sia-ligne);
+  border-radius: var(--sia-rayon-carte);
+}
+
+.avatar__sous-titre {
+  margin: 0;
+  font-size: var(--sia-libelle);
+  font-weight: 600;
+  color: var(--sia-texte-doux);
+}
+
+.avatar__qui {
+  margin: 0;
+  font-size: var(--sia-corps);
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.avatar__limite {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Négociation : prix en grand, détail dépliable, nouvelles de l'autre côté, attente d'une relance. */
+.avatar__prix {
+  margin: 0 0 6px;
+  font-size: var(--sia-titre);
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--sia-accent);
+}
+
+.avatar__info,
+.avatar__attente {
+  margin: 0 0 12px;
+  font-size: var(--sia-aide);
+  line-height: 20px;
+  color: var(--sia-texte);
+}
+
+.avatar__detail {
+  margin: 0 0 12px;
+  font-size: var(--sia-aide);
+  color: var(--sia-texte-doux);
+}
+
+.avatar__detail summary {
+  min-height: var(--sia-toucher);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.avatar__detail ol {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 22px;
+}
+
+.avatar__actions {
+  flex-wrap: wrap;
+}
+
+.avatar__autre {
+  min-height: var(--sia-toucher);
+  padding: 0 16px;
+  font-size: var(--sia-libelle);
+  font-weight: 600;
+  color: var(--sia-texte);
+  background: none;
+  border: 1px solid var(--sia-contour);
+  border-radius: var(--sia-rayon-rond);
+  cursor: pointer;
+}
+
+.avatar__oui:disabled,
+.avatar__autre:disabled,
+.avatar__non:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* « Ce qui part où » : toujours visible en bas de « Mon avatar ». */
+.avatar__partage {
+  margin: 24px 0 0;
+  font-size: var(--sia-aide);
+  line-height: 20px;
+  color: var(--sia-texte-doux);
+}
+
+.avatar__partage p {
+  margin: 6px 0 0;
+}

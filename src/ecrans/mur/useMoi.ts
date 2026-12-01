@@ -19,6 +19,11 @@ export function memoriserMoi(userId: string, moi: Moi): void {
   memoire.set(userId, moi);
 }
 
+/** Ce que l'appli sait déjà de ce compte, sans réseau (undefined : rien de lu). */
+export function moiConnu(userId: string): Moi | null | undefined {
+  return memoire.get(userId);
+}
+
 /** Pour les tests : oublie ce qui a été lu. */
 export function oublierMoi(): void {
   memoire = new Map();

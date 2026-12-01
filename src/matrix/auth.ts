@@ -237,7 +237,8 @@ export async function creerCompte(
   return echec('inconnue');
 }
 
-export type ErreurConnexion = 'identifiants' | 'reseau' | 'trop-de-demandes' | 'verrouille' | 'inconnue';
+export type ErreurConnexion =
+  'identifiants' | 'reseau' | 'trop-de-demandes' | 'verrouille' | 'inconnue';
 export type ResultatConnexion =
   { ok: true; session: Session } | { ok: false; erreur: ErreurConnexion };
 
@@ -304,6 +305,9 @@ const CLES_APPAREIL = [
   'sia.pushkey',
   'sia.alertes',
   'sia.verrou',
+  'sia.avatar.creation',
+  'sia.avatar.ecartees',
+  'sia.avatar.info-vue',
 ];
 /** Temps laissé aux effacements en attente avant d'annuler le jeton. */
 const DELAI_EFFACEMENTS_MS = 10_000;

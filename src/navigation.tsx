@@ -3,6 +3,7 @@ import { CHEMINS } from './chemins';
 import { FournisseurMatrix, useMatrix } from './coquille/FournisseurMatrix';
 import { Garde } from './coquille/Garde';
 import { ReglesNotifications } from './coquille/ReglesNotifications';
+import { AvatarAutomatique } from './coquille/AvatarAutomatique';
 import { RetourSysteme } from './coquille/RetourSysteme';
 import { VerrouAppli } from './coquille/VerrouAppli';
 import { Accueil } from './ecrans/accueil/Accueil';
@@ -144,6 +145,7 @@ export function AppSia() {
     <FournisseurMatrix>
       <RetourSysteme />
       <ReglesNotifications />
+      <AvatarAutomatique />
       <VerrouAppli>
         <BandeauSiPret />
         <RoutesSia />
