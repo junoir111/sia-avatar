@@ -168,7 +168,7 @@ export function estObjet(v: unknown): v is Record<string, unknown> {
 // peut paraitre vide ou devenir le faux double d'un autre.
 const CARACTERE_PIEGE =
   // eslint-disable-next-line no-control-regex, no-misleading-character-class -- chercher ces caractères est le but
-  /[\u0000-\u001F\u007F-\u009F\u00AD\u034F\u115F\u1160\u17B4\u17B5\u180E\u200B-\u200F\u2028-\u202E\u2060-\u2069\u2800\u3164\uFEFF\uFFA0]/;
+  /[\u0000-\u001F\u007F-\u009F\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180E\u200B-\u200F\u2028-\u202E\u2060-\u2069\u2800\u3164\uFEFF\uFFA0]/;
 
 export function contientCaracterePiege(t: string): boolean {
   return CARACTERE_PIEGE.test(t);

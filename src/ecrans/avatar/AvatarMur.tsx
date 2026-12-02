@@ -20,7 +20,7 @@ export function AvatarMur({ client }: { client: MatrixClient | null }) {
   if (actif && !infoVue())
     texte = 'Ton avatar travaille pour toi. Vois ce qu’il sait et ce qu’il partage';
   else if (actif && nombre > 0) {
-    texte = `Ton avatar a négocié ${nombre} proposition${nombre > 1 ? 's' : ''}`;
+    texte = `Ton avatar a ${nombre} proposition${nombre > 1 ? 's' : ''} pour toi`;
   } else if (actif) texte = 'Ton avatar veille pour toi';
   return (
     <Link className="mur__prevenir" to={CHEMINS.avatar}>

@@ -43,7 +43,7 @@ export type Proposition = {
   quand: number;
   pour: 'client' | 'prestataire';
   texte: string;
-  /** Prix convenu ; après un échec, la dernière offre de l'autre avatar. */
+  /** Prix convenu ; après un échec, l'ouverture (publique) de l'autre avatar ; pour une annonce, son prix public. */
   prix: number;
   lieu: string;
   demande: { eventId: string; pseudo: string; service: string; zone: string };
