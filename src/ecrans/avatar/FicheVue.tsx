@@ -76,8 +76,8 @@ export function FicheVue({ client, fiche }: { client: MatrixClient; fiche: Fiche
           }}
           aide={
             prestataire
-              ? 'Ton avatar ne descendra jamais en dessous. Vide : ton tarif. Gardé sur le serveur de SIA.'
-              : 'Ton avatar ne montera jamais au-dessus. Vide : le budget de ta demande. Gardé sur le serveur de SIA.'
+              ? 'Ton avatar ne descendra jamais en dessous. Vide : ton tarif. L’autre ne voit pas ce chiffre, mais s’il voit ton avatar s’arrêter, il peut s’en douter.'
+              : 'Ton avatar ne montera jamais au-dessus. Vide : le budget de ta demande. L’autre ne voit pas ce chiffre, mais s’il voit ton avatar s’arrêter, il peut s’en douter.'
           }
           erreur={erreur ?? undefined}
           inputMode="numeric"

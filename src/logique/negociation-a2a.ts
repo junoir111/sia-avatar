@@ -3,7 +3,7 @@
 // (completed = accord, failed = pas d'accord) et l'historique des messages des deux avatars, chacun avec
 // un seul morceau de données { action, prix }. On ne fait confiance à rien : tout est vérifié.
 
-import { formaterPrix } from './profil';
+import { formaterPrix, texteSur } from './profil';
 
 export type Camp = 'prestataire' | 'client';
 export type EtapeNegociation = {
@@ -71,7 +71,7 @@ export type InfoNegociation = {
 /** Nouvelle propre (champ `io.sia.info`), ou null. L'expéditeur est vérifié par l'appelant. */
 export function lireInfoNegociation(brut: unknown): InfoNegociation | null {
   const i = objet(brut);
-  const pseudo = typeof i?.pseudo === 'string' ? i.pseudo.trim() : '';
+  const pseudo = texteSur(i?.pseudo, 30) ?? '';
   if (!i || i.version !== 1 || typeof i.contexte !== 'string' || i.contexte.length > 200)
     return null;
   if ((i.sorte !== 'accepte' && i.sorte !== 'discuter') || pseudo === '' || pseudo.length > 30) {

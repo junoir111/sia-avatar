@@ -225,7 +225,7 @@ export function MonAvatar() {
           <h2 className="avatar__sous-titre">Ce qui part où</h2>
           <p>
             Ta fiche (rôle, pseudo, quartier, limite, pause) reste sur le serveur de SIA, sans
-            chiffrement : l’administrateur peut la voir.
+            chiffrement : l’administrateur peut la voir. L’autre personne ne voit jamais ta limite.
           </p>
           <p>
             Pour écrire ses messages, ton avatar envoie à une IA gratuite (Google Gemini pour
@@ -233,7 +233,7 @@ export function MonAvatar() {
           </p>
           <p>
             Il ne lit jamais tes bulles. Tu peux l’arrêter quand tu veux : décoche « Mon avatar
-            travaille pour moi ».
+            travaille pour moi ». En pause, plus personne ne négocie en ton nom.
           </p>
         </section>
       )}

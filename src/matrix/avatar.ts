@@ -6,6 +6,7 @@ import {
   type Negociation,
 } from '../logique/negociation-a2a';
 import { estIdEvenement } from '../logique/offres';
+import { texteSur } from '../logique/profil';
 
 /*
  * SIA Avatar — côté appli. Activer son avatar = créer un salon privé « Mon avatar SIA » avec le compte @sia-avatar
@@ -63,6 +64,8 @@ function lireVersion2(p: Record<string, unknown>, prix: number): Negociation | n
   if (p.version === 1) return null;
   if (p.version !== 2 || typeof p.tour !== 'number' || !Number.isInteger(p.tour)) return false;
   if (p.tour < 0 || p.tour > 10) return false;
+  // Annonce simple : l'autre n'a pas d'avatar au travail, rien n'a été négocié en son nom.
+  if (p.base === 'annonce') return p.a2a === undefined ? null : false;
   const n = lireNegociation(p.a2a);
   const derniere = n?.etapes[n.etapes.length - 1];
   if (!n || !derniere) return false;
@@ -71,8 +74,9 @@ function lireVersion2(p: Record<string, unknown>, prix: number): Negociation | n
   return n;
 }
 
+/** Même filtre que le Mur : refuse les caractères pièges (sens d'écriture inversé, invisibles…). */
 function texte(v: unknown, max: number): string | null {
-  return typeof v === 'string' && v.trim() !== '' && v.length <= max ? v.trim() : null;
+  return texteSur(v, max);
 }
 
 /** Proposition propre, ou null si quoi que ce soit cloche (l'appli ne fait confiance à aucun contenu). */
