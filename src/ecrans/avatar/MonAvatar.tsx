@@ -13,6 +13,7 @@ import {
 import {
   activerAvatar,
   contexteDe,
+  dernierCompris,
   ecouterAvatar,
   lireFiche,
   lireInfos,
@@ -31,6 +32,7 @@ import { useMoi } from '../mur/useMoi';
 import { CarteProposition } from './CarteProposition';
 import { cartesAMontrer, ecrireEcartees, lireEcartees, noterInfoVue } from './cartes';
 import { FicheVue } from './FicheVue';
+import { ParlerAvatar } from './ParlerAvatar';
 import './avatar.css';
 
 const PAS_DE_RESEAU = 'Pas de réseau. Réessaie dans un instant.';
@@ -173,6 +175,9 @@ export function MonAvatar() {
       <h1 className="avatar__titre">Mon avatar</h1>
       {bandeau && <Bandeau message={bandeau} />}
       {actif && client && fiche && <FicheVue client={client} fiche={fiche} />}
+      {actif && client && fiche?.role === 'client' && !fiche.enPause && (
+        <ParlerAvatar client={client} compris={dernierCompris(client)} />
+      )}
       {actif && !fiche && <p className="avatar__phrase">Ton avatar apprend ton profil…</p>}
       {!actif ? (
         <section className="avatar__accueil">

@@ -130,7 +130,11 @@ function avecModele(saisie: SaisieClient, requete: URLSearchParams): SaisieClien
   const service = requete.get('service')?.trim().slice(0, LIMITES.service);
   if (!service) return saisie;
   const texte = (requete.get('texte') ?? '').trim().slice(0, TEXTE_DEMANDE_MAX);
-  return { ...saisie, service, texte };
+  // « Parle à ton avatar » : le quartier et le budget compris, s'ils sont donnés (la personne vérifie avant de publier).
+  const zone = requete.get('zone')?.trim().slice(0, LIMITES.zone) || saisie.zone;
+  const budgetLu = (requete.get('budget') ?? '').replace(/\D/g, '').slice(0, 9);
+  const budget = budgetLu ? formaterPrix(Number(budgetLu)) : saisie.budget;
+  return { ...saisie, service, texte, zone, budget };
 }
 
 function saisieDeDepart(userId: string, enCours: DemandeEnCours | null): SaisieClient {

@@ -353,3 +353,61 @@ export function ecouterAvatar(c: MatrixClient, rappel: () => void): () => void {
     c.off(RoomEvent.MyMembership, rappel);
   };
 }
+
+// ---------- « Parle à ton avatar » ----------
+
+const TYPE_PAROLE = 'io.sia.parole';
+const CHAMP_COMPRIS = 'io.sia.compris';
+export const PAROLE_MAX = 300;
+
+/** Ce que l'avatar a compris d'une phrase (service null = pas compris). */
+export type Compris = {
+  id: string;
+  parole: string;
+  quand: number;
+  texte: string;
+  service: string | null;
+  zone: string | null;
+  budget: number | null;
+};
+
+/** Envoie ma phrase à mon avatar (le serveur la lit au passage suivant, chaque minute). Rend son identifiant. */
+export async function parlerAvatar(c: MatrixClient, phrase: string): Promise<string> {
+  const salon = salonAvatar(c);
+  const texteSur = texte(phrase, PAROLE_MAX);
+  if (!salon) throw new Error('avatar pas activé');
+  if (!texteSur) throw new Error('phrase invalide');
+  const { event_id } = await c.sendEvent(
+    salon.roomId,
+    TYPE_PAROLE as never,
+    { version: 1, texte: texteSur } as never,
+  );
+  return event_id;
+}
+
+/** Réponse de l'avatar à une de mes phrases, vérifiée (venue du compte avatar seulement), ou null. */
+export function lireCompris(ev: MatrixEvent): Compris | null {
+  const id = ev.getId();
+  if (!id || ev.getSender() !== ID_AVATAR || ev.isRedacted()) return null;
+  const contenu = ev.getContent() as Record<string, unknown>;
+  const c = contenu[CHAMP_COMPRIS] as Record<string, unknown> | undefined;
+  const corps = texte(contenu.body, 400);
+  if (!c || c.version !== 1 || typeof c.parole !== 'string' || !corps) return null;
+  const service = c.service === null ? null : texte(c.service, 40);
+  if (service === null && c.service !== null) return null;
+  const zone = c.zone == null ? null : texte(c.zone, 40);
+  const budget = estLimite(c.budget) ? c.budget : null;
+  return { id, parole: c.parole, quand: ev.getTs(), texte: corps, service, zone, budget };
+}
+
+/** La dernière réponse de mon avatar à une de mes phrases, ou null. */
+export function dernierCompris(c: MatrixClient): Compris | null {
+  const salon = salonAvatar(c);
+  if (!salon) return null;
+  const tous = salon
+    .getLiveTimeline()
+    .getEvents()
+    .map(lireCompris)
+    .filter((x): x is Compris => x !== null);
+  return tous.sort((a, b) => b.quand - a.quand)[0] ?? null;
+}

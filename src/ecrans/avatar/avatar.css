@@ -185,3 +185,26 @@
 .avatar__partage p {
   margin: 6px 0 0;
 }
+
+/* « Parle à ton avatar » : zone de texte. */
+.avatar__etiquette {
+  font-size: var(--sia-libelle);
+  font-weight: 600;
+}
+
+.avatar__zone-texte {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  font: inherit;
+  font-size: var(--sia-corps);
+  color: var(--sia-texte);
+  background: var(--sia-fond);
+  border: 1px solid var(--sia-contour);
+  border-radius: var(--sia-rayon-carte);
+  resize: vertical;
+}
+
+.avatar__zone-texte::placeholder {
+  color: var(--sia-indice);
+}

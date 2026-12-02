@@ -42,9 +42,16 @@ export function cheminAlertes(metier?: string, quartier?: string): string {
   return avecContexte(CHEMINS.alertes, { metier, quartier });
 }
 
-/** Page de demande déjà remplie (« demandes en un toucher ») : métier et phrase. */
-export function cheminDemandeRapide(service: string, texte: string): string {
+/** Page de demande déjà remplie (« demandes en un toucher », « Parle à ton avatar ») : métier, phrase, quartier, budget. */
+export function cheminDemandeRapide(
+  service: string,
+  texte: string,
+  zone?: string | null,
+  budget?: number | null,
+): string {
   const requete = new URLSearchParams({ service, texte });
+  if (zone) requete.set('zone', zone);
+  if (budget) requete.set('budget', String(budget));
   return `${CHEMINS.profilClient}?${requete.toString()}`;
 }
 
