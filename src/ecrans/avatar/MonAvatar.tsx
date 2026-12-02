@@ -229,8 +229,9 @@ export function MonAvatar() {
             mais si ton avatar s’arrête, elle peut s’en douter.
           </p>
           <p>
-            Pour écrire ses messages, ton avatar envoie à une IA gratuite (Google Gemini pour
-            l’instant) le métier, le quartier et les prix. Jamais ton pseudo, ni celui de l’autre.
+            Pour écrire ses messages, ton avatar envoie à une IA gratuite (Google Gemini, ou
+            Pollinations en secours) le métier, le quartier et les prix. Jamais ton pseudo, ni celui
+            de l’autre.
           </p>
           <p>
             Il ne lit jamais tes bulles. Tu peux l’arrêter quand tu veux : décoche « Mon avatar
