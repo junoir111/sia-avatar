@@ -55,6 +55,18 @@ export function cheminDemandeRapide(
   return `${CHEMINS.profilClient}?${requete.toString()}`;
 }
 
+/** Profil prestataire déjà rempli par « Parle à ton avatar » : métier, quartier, prix de départ (il vérifie tout). */
+export function cheminProfilRapide(
+  metier: string,
+  zone?: string | null,
+  tarif?: number | null,
+): string {
+  const requete = new URLSearchParams({ metier });
+  if (zone) requete.set('zone', zone);
+  if (tarif) requete.set('tarif', String(tarif));
+  return `${CHEMINS.profilPrestataire}?${requete.toString()}`;
+}
+
 /** Le Mur (E7), avec le quartier tapé s'il y en a un. */
 export function cheminMur(quartier?: string): string {
   return avecContexte(CHEMINS.mur, { quartier });

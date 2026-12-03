@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { FocusEvent, KeyboardEvent } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import type { MatrixClient } from 'matrix-js-sdk';
 import { CHEMINS, cheminMur } from '../../chemins';
 import { DUREE_MAX_ANNONCE_MS } from '../../config';
@@ -42,6 +42,7 @@ import { compterNouveautes, useBulles } from '../bulles/useBulles';
 import { memoriserMoi } from '../mur/useMoi';
 import { familleErreur } from '../profil-client/branchements';
 import { deposerEchec, ecouterEchec, reprendreEchec } from './echec-mise-en-ligne';
+import { avecModeleProfil } from './modele-avatar';
 import './profil-prestataire.css';
 
 const NB_LIGNES_SERVICE = 2;
@@ -119,14 +120,21 @@ export function ProfilPrestataire() {
   const { client } = useMatrix();
   const bulles = useBulles(client);
   const [session] = useState(lireSession);
-  const [saisie, setSaisie] = useState<SaisieProfil>(() => ({
-    pseudo: session ? pseudoPropose(session.userId) : '',
-    metier: '',
-    zone: '',
-    recoit: false,
-    deplace: false,
-    services: LIGNES_VIDES,
-  }));
+  // « Parle à ton avatar » : métier, quartier et prix de départ compris par l'avatar (la personne vérifie tout).
+  const [requete] = useSearchParams();
+  const [saisie, setSaisie] = useState<SaisieProfil>(() =>
+    avecModeleProfil(
+      {
+        pseudo: session ? pseudoPropose(session.userId) : '',
+        metier: '',
+        zone: '',
+        recoit: false,
+        deplace: false,
+        services: LIGNES_VIDES,
+      },
+      requete,
+    ),
+  );
   const [erreurs, setErreurs] = useState<ErreursProfil>({});
   const [bandeau, setBandeau] = useState<string | null>(null);
   const [chargement, setChargement] = useState(true);
@@ -136,7 +144,7 @@ export function ProfilPrestataire() {
   // on l'enlève : l'écran retrouve tout seul l'état d'avant. null : rien n'est en route.
   const [attendu, setAttendu] = useState<{ visibleA: string | null } | null>(null);
   const [zoneSecours, setZoneSecours] = useState<string | null>(null);
-  const [modifie, setModifie] = useState(false);
+  const [modifie, setModifie] = useState(() => Boolean(requete.get('metier')?.trim()));
   const [eteint, setEteint] = useState(false);
   const [edition, setEdition] = useState(false);
   const [focus, setFocus] = useState<'pseudo' | 'metier' | null>(null);
@@ -196,13 +204,13 @@ export function ProfilPrestataire() {
           return;
         }
         // Après un refus : on garde ce qui était tapé, pas la copie du serveur.
-        if (!repris.current) setSaisie(saisieDepuis(resultat.profil));
+        if (!repris.current) setSaisie(avecModeleProfil(saisieDepuis(resultat.profil), requete));
         if (lireDisponible()) setZoneSecours(resultat.profil.zone);
       });
     return () => {
       actif = false;
     };
-  }, [session, navigate]);
+  }, [session, navigate, requete]);
 
   useEffect(() => {
     if (edition) champPseudo.current?.focus();

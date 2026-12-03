@@ -369,6 +369,8 @@ export type Compris = {
   service: string | null;
   zone: string | null;
   budget: number | null;
+  /** Rôle pour lequel l'avatar a compris (null : réponse ancienne, sans rôle). */
+  role: 'client' | 'prestataire' | null;
 };
 
 /** Envoie ma phrase à mon avatar (le serveur la lit au passage suivant, chaque minute). Rend son identifiant. */
@@ -397,7 +399,8 @@ export function lireCompris(ev: MatrixEvent): Compris | null {
   if (service === null && c.service !== null) return null;
   const zone = c.zone == null ? null : texte(c.zone, 40);
   const budget = estLimite(c.budget) ? c.budget : null;
-  return { id, parole: c.parole, quand: ev.getTs(), texte: corps, service, zone, budget };
+  const role = c.role === 'client' || c.role === 'prestataire' ? c.role : null;
+  return { id, parole: c.parole, quand: ev.getTs(), texte: corps, service, zone, budget, role };
 }
 
 /** La dernière réponse de mon avatar à une de mes phrases, ou null. */

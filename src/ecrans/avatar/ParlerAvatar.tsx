@@ -2,19 +2,35 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { MatrixClient } from 'matrix-js-sdk';
-import { cheminDemandeRapide } from '../../chemins';
+import { cheminDemandeRapide, cheminProfilRapide } from '../../chemins';
 import { PAROLE_MAX, parlerAvatar, type Compris } from '../../matrix/avatar';
 import { Bandeau } from '../../ui/Bandeau';
 import { BoutonSecondaire } from '../../ui/BoutonSecondaire';
 import { familleErreur } from '../profil-client/branchements';
 
-type Proprietes = { client: MatrixClient; compris: Compris | null };
+type Role = 'client' | 'prestataire';
+type Proprietes = { client: MatrixClient; compris: Compris | null; role?: Role };
+
+const TEXTES: Record<Role, { etiquette: string; exemple: string; oui: string }> = {
+  client: {
+    etiquette: 'Dis-lui ce que tu cherches, avec le quartier et ton budget',
+    exemple: 'Il me faut un plombier à Akanda demain, 10 000 F maximum',
+    oui: 'Oui, prépare ma demande',
+  },
+  prestataire: {
+    etiquette: 'Dis-lui ce que tu proposes, avec ton quartier et ton prix de départ',
+    exemple: 'Je suis plombier à Akanda, 8 000 F le déplacement',
+    oui: 'Oui, remplis mon profil',
+  },
+};
 
 /**
- * « Parle à ton avatar » (client) : il écrit ce qu'il cherche en mots simples ; l'avatar répond « J'ai compris : … » ;
- * « Oui » ouvre la demande déjà remplie, que la personne vérifie et publie elle-même.
+ * « Parle à ton avatar » : le client écrit ce qu'il cherche, le prestataire ce qu'il propose, en mots simples ;
+ * l'avatar répond « J'ai compris : … » ; « Oui » ouvre la demande (ou le profil) déjà rempli, que la personne vérifie
+ * et publie elle-même.
  */
-export function ParlerAvatar({ client, compris }: Proprietes) {
+export function ParlerAvatar({ client, compris, role = 'client' }: Proprietes) {
+  const mots = TEXTES[role];
   const navigate = useNavigate();
   const [phrase, setPhrase] = useState('');
   const [envoi, setEnvoi] = useState(false);
@@ -48,7 +64,7 @@ export function ParlerAvatar({ client, compris }: Proprietes) {
       <h2 className="avatar__sous-titre">Parle à ton avatar</h2>
       <form className="avatar__limite" onSubmit={envoyer} noValidate>
         <label className="avatar__etiquette" htmlFor="parole-avatar">
-          Dis-lui ce que tu cherches, avec le quartier et ton budget
+          {mots.etiquette}
         </label>
         <textarea
           id="parole-avatar"
@@ -56,7 +72,7 @@ export function ParlerAvatar({ client, compris }: Proprietes) {
           value={phrase}
           maxLength={PAROLE_MAX}
           rows={3}
-          placeholder="Il me faut un plombier à Akanda demain, 10 000 F maximum"
+          placeholder={mots.exemple}
           onChange={(e) => setPhrase(e.target.value)}
         />
         <p className="avatar__quand">
@@ -77,17 +93,19 @@ export function ParlerAvatar({ client, compris }: Proprietes) {
         <div className="avatar__carte">
           <p className="avatar__texte">{montre.texte}</p>
           <div className="avatar__actions">
-            {montre.service && (
+            {montre.service && (montre.role ?? 'client') === role && (
               <button
                 type="button"
                 className="avatar__oui"
                 onClick={() =>
                   navigate(
-                    cheminDemandeRapide(montre.service ?? '', '', montre.zone, montre.budget),
+                    role === 'prestataire'
+                      ? cheminProfilRapide(montre.service ?? '', montre.zone, montre.budget)
+                      : cheminDemandeRapide(montre.service ?? '', '', montre.zone, montre.budget),
                   )
                 }
               >
-                Oui, prépare ma demande
+                {mots.oui}
               </button>
             )}
             <button type="button" className="avatar__non" onClick={() => setEcarte(montre.id)}>

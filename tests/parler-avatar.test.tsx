@@ -19,6 +19,7 @@ const COMPRIS: Compris = {
   service: 'Plombier',
   zone: 'Akanda',
   budget: 10000,
+  role: 'client',
 };
 
 function Lieu() {

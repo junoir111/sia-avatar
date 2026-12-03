@@ -175,8 +175,8 @@ export function MonAvatar() {
       <h1 className="avatar__titre">Mon avatar</h1>
       {bandeau && <Bandeau message={bandeau} />}
       {actif && client && fiche && <FicheVue client={client} fiche={fiche} />}
-      {actif && client && fiche?.role === 'client' && !fiche.enPause && (
-        <ParlerAvatar client={client} compris={dernierCompris(client)} />
+      {actif && client && fiche && !fiche.enPause && (
+        <ParlerAvatar client={client} compris={dernierCompris(client)} role={fiche.role} />
       )}
       {actif && !fiche && <p className="avatar__phrase">Ton avatar apprend ton profil…</p>}
       {!actif ? (
